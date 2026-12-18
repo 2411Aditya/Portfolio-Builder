@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: Ping /api/keep-alive endpoint
         run: |
-          RESPONSE=$(curl -sS -w "\n%{http_code}" "https://auoraa.com/api/keep-alive")
+          RESPONSE=$(curl -sSL -w "\n%{http_code}" "https://www.auoraa.com/api/keep-alive")
           HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
           BODY=$(echo "$RESPONSE" | sed '$d')
           echo "HTTP Status: $HTTP_CODE"
